@@ -22,7 +22,7 @@ Open `index.html` in a browser.
 1. Upload `index.html` and `README.md` to a repository (it must be public on a free account).
 2. Go to **Settings → Pages**.
 3. Choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
-4. The site will appear at `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`.
+4. The site will appear at `https://Mohammadsalehraftari.io/Classbook`.
 
 ## Move data to another device
 
