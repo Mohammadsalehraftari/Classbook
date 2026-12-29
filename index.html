@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Classbook</title>
+<meta name="theme-color" content="#3452e1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233452e1'/%3E%3Cpath d='M9 8h14v16H9zM13 8v16' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#eef1f8;--card:#fff;--ink:#141b34;--mute:#626b87;--line:#dde2ef;--accent:#3452e1;--onaccent:#fff;--mark:#ffe56b}
 :root[data-theme=dark]{--bg:#0e1222;--card:#171c31;--ink:#e9ecf8;--mute:#959dbb;--line:#2a3150;--accent:#8195ff;--onaccent:#0e1222;--mark:#6b5a00}
@@ -39,6 +41,11 @@ button.sel{background:var(--mark);border-color:var(--mark)}
 .btn{text-decoration:none;display:inline-block}
 .btn.join{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
 .card a:not(.btn){color:var(--accent)}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.week section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}
+.week section.now{border-color:var(--accent);border-width:2px}
+.week section>div{border-left:4px solid;padding-left:8px;margin-top:10px;font-size:.86rem;font-weight:500;overflow-wrap:anywhere}
+.week small{display:block;color:var(--mute)}
 .empty{border:2px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--mute)}
 input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
 input[type=color]{height:42px;padding:4px}
@@ -56,20 +63,76 @@ label{display:block;font-weight:600;font-size:.88rem;margin-top:12px}
  .logo{display:none}#theme{margin:0}nav a{padding:8px 4px;font-size:.78rem}#theme{padding:6px 8px}
  main{padding-bottom:100px}
 }
+:root{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body{background-image:radial-gradient(900px 380px at 80% -120px,color-mix(in srgb,var(--accent) 14%,transparent),transparent);background-repeat:no-repeat}
+nav a{display:flex;align-items:center;gap:10px}
+nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.card{box-shadow:0 1px 2px #141b340d,0 8px 24px -16px #141b3440}
+button,.btn{min-height:34px;transition:transform .1s,border-color .15s}
+button:hover,.btn:hover{border-color:var(--accent)}button:active,.btn:active{transform:scale(.97)}
+button[data-act=mark]{text-transform:capitalize}
+button[data-act^=del]{color:#c8364a}
+.hero{background:linear-gradient(135deg,#3452e1,#6a3fd0);color:#fff;border-radius:20px;padding:22px;margin-bottom:22px;box-shadow:0 14px 34px -18px #3452e1}
+.hero h2{margin:4px 0;font-size:1.7rem;overflow-wrap:anywhere}.hero p{margin:0;opacity:.9}
+.hero .btn.join{background:#fff;color:#27379f;border-color:#fff;margin-top:14px;padding:9px 18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+details.more summary{cursor:pointer;color:var(--mute);font-weight:600;font-size:.86rem;margin-top:12px}
+dialog{width:min(520px,94vw);max-height:90dvh}
+#form{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:end}
+#form>*{grid-column:1/-1;min-width:0}#form>.half{grid-column:span 1}
+#form>.row{position:sticky;bottom:-22px;background:var(--bg);padding:12px 0;margin-bottom:-22px}
+.days{gap:6px;margin-top:4px}
+.days label{margin:0;position:relative}
+.days input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.days span{display:block;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px}
+.days input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+.days input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:700px){
+ nav{padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ nav a{flex-direction:column;gap:2px;flex:1;font-size:.72rem;padding:6px 2px}
+ #theme{position:fixed;top:10px;right:12px;margin:0}
+ h1{font-size:1.75rem;padding-right:44px}
+}
+#tour{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden}
+#tour::backdrop{background:transparent}
+#spot{position:fixed;border-radius:12px;box-shadow:0 0 0 200vmax #070a18b8;outline:3px solid var(--mark);pointer-events:none}
+#tip{position:fixed;width:min(340px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+#tip p{margin:8px 0 0}#tip small{color:var(--mute);margin-right:auto}
+/* polish */
+.card{border-left-width:1px;border-color:color-mix(in srgb,var(--c,var(--line)) 30%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--c,var(--card)) 11%,var(--card)),var(--card) 55%);border-radius:18px;padding:18px 18px 18px 22px;position:relative}
+.card::before{content:'';position:absolute;left:0;top:18px;bottom:18px;width:5px;border-radius:0 6px 6px 0;background:var(--c,var(--line))}
+.hero{position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;width:220px;height:220px;right:-60px;top:-90px;border-radius:50%;border:34px solid #ffffff1c;pointer-events:none}
+.bar{height:7px;background:#ffffff38;border-radius:9px;margin:14px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mark,#ffe56b);filter:brightness(1.6)}
+.stats div{border-radius:18px}.stats b{color:var(--accent)}
+.week .slot{display:block;color:inherit;text-decoration:none;border:0;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:8px;padding:6px 8px}
+.week a.slot:hover{background:color-mix(in srgb,var(--c) 24%,transparent)}
+.week section{border-radius:16px}
+h2{display:flex;align-items:center;gap:12px}main h2:not(.hero h2)::after{content:'';flex:1;height:1px;background:var(--line)}.hero h2::after{display:none}
+#theme{display:flex;align-items:center;justify-content:center;gap:8px}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50% 20px;display:flex;gap:14px;align-items:center;white-space:nowrap;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 16px;opacity:0;pointer-events:none;transition:.2s;z-index:5}
+#toast.show{opacity:1;translate:-50% 0;pointer-events:auto}
+.enter{animation:in .25s ease-out}@keyframes in{from{opacity:0;translate:0 8px}}
+@media(prefers-reduced-motion:reduce){.enter{animation:none}}
+@media(max-width:700px){#toast{bottom:calc(84px + env(safe-area-inset-bottom))}#theme span{display:none}}
 </style>
 </head>
 <body>
 <nav>
  <div class="logo"><span>Classbook</span></div>
- <a href="#today">Today</a>
- <a href="#schedule">Schedule</a>
- <a href="#classes">Classes</a>
- <a href="#history">History</a>
- <a href="#notes">Notes</a>
- <button id="theme" aria-label="Toggle dark mode">◐</button>
+ <a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Today</span></a>
+ <a href="#schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4"/></svg><span>Schedule</span></a>
+ <a href="#classes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6l2 2 2-2h6v13h-6l-2 2-2-2H4zM12 7v13"/></svg><span>Classes</span></a>
+ <a href="#history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 1-7.4 5M4 4v5h5M12 8v4l3 2"/></svg><span>History</span></a>
+ <a href="#notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg><span>Notes</span></a>
+ <button id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.5z"/></svg><span>Theme</span></button>
 </nav>
 <main id="app"></main>
 <dialog id="dlg"><form id="form"></form></dialog>
+<dialog id="tour" aria-labelledby="tourTitle"><div id="spot"></div><div id="tip"></div></dialog>
+<div id="toast" role="status"></div>
 <input type="file" id="file" accept=".json" hidden>
 
 <script>
@@ -81,13 +144,18 @@ const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4)
 const nice=s=>new Date(s+'T12:00').toLocaleDateString('en',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
 
 let db={classes:[],logs:[],notes:[],events:[]};
-try{db={...db,...JSON.parse(localStorage.getItem(KEY))}}catch(e){}
+/* My classes: used only when this browser has no saved data yet */
+const MINE={"classes":[{"id":"my5j9m7l6ibvk","name":"Mathematics","teacher":"Dr.Solleymani","email":"","room":"","link":"https://vc5.shirazu.ac.ir/s14051-110330121-4/?proto=true","passcode":"","material":"","about":"","term":"","days":[0,2],"time":"11:00","end":"12:30","every":"1","from":"","until":"","color":"#764105"},{"id":"my5rcep7vbpkw","name":"Basics of computer and programming","teacher":"Dr.Hosseiny","email":"","room":"","link":"https://vc5.shirazu.ac.ir/s14051-110431311-2/?proto=true","passcode":"","material":"","about":"","term":"","days":[1,3,6],"time":"09:30","end":"11:00","every":"1","from":"","until":"","color":"#3452e1"},{"id":"my5rdxw2do259","name":"Intro to statics","teacher":"Dr.Sajjadnia","email":"","room":"","link":"https://vc5.shirazu.ac.ir/s14051-110431001-1/?proto=true","passcode":"","material":"","about":"","term":"","days":[0,2,3],"time":"08:00","end":"09:30","every":"1","from":"","until":"","color":"#cce133"}],"logs":[],"notes":[],"events":[]};
+const WEEK=[6,0,1,2,3,4,5];
+let stored=null;
+try{stored=localStorage.getItem(KEY)}catch(e){}
+try{db={...db,...(stored?JSON.parse(stored):MINE)}}catch(e){}
 let q='', only='';
 /* Repeats and links */
 const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const day=s=>new Date(s+'T12:00');
 const addDays=(s,n)=>{const d=day(s);d.setDate(d.getDate()+n);return iso(d)};
-const weekOf=s=>Math.round(day(addDays(s,-day(s).getDay()))/6048e5);
+const weekOf=s=>Math.round(day(addDays(s,-(day(s).getDay()+1)%7))/6048e5);
 const REPEATS=[['none','Does not repeat'],['daily','Every day'],['weekly','Every week'],['biweekly','Every 2 weeks'],['monthly','Every month']];
 function classOn(c,date){
  if(!(c.days||[]).includes(day(date).getDay()))return false;
@@ -143,23 +211,43 @@ function classCard(c){
  const pct=logs.length?Math.round(100*logs.filter(l=>l.status==='attended').length/logs.length)+'% attendance':'No attendance yet';
  return card(c.color,`<h3>${esc(c.name)}</h3>
  <p>${esc([c.teacher,c.room].filter(Boolean).join(' · '))}</p>
- <p>${(c.days||[]).map(d=>DAYS[d]).join(', ')} ${esc(span(c))}${c.every==='2'?' · every 2 weeks':''} ${c.term?'· '+esc(c.term):''}</p><p>${pct}</p>${extras(c)}
- <div class="row">${links(c)}${btn('note',c.id,'Add note')}${btn('log',c.id,'Log session')}${btn('editClass',c.id,'Edit')}${btn('finish',c.id,c.done?'Reopen':'Finish')}${btn('delClass',c.id,'Delete')}</div>`);
+ <p>${WEEK.filter(d=>(c.days||[]).includes(d)).map(d=>DAYS[d]).join(', ')} ${esc(span(c))}${c.every==='2'?' · every 2 weeks':''} ${c.term?'· '+esc(c.term):''}</p><p>${pct}</p>${extras(c)}
+ <div class="row">${links(c)}${btn('note',c.id,'Add note')}${btn('log',c.id,'Log session')}</div><details class="more"><summary>Manage</summary><div class="row">${btn('editClass',c.id,'Edit')}${btn('finish',c.id,c.done?'Reopen':'Finish')}${btn('delClass',c.id,'Delete')}</div></details>`);
 }
 const logCard=l=>{const c=cls(l.classId);return card(c.color,`<h3>${esc(c.name)}</h3><p>${nice(l.date)} · ${esc(l.status)}</p>${l.topic?`<p class="body">${esc(l.topic)}</p>`:''}<div class="row">${btn('editLog',l.id,'Edit')}${btn('delLog',l.id,'Delete')}</div>`)};
 const noteCard=n=>{const c=cls(n.classId);return card(c.color,`<h3>${n.pinned?'📌 ':''}${esc(n.title)}</h3><p>${esc(c.name)} · ${nice(n.date)}</p><p class="body">${esc(n.text)}</p><div class="row">${btn('pin',n.id,n.pinned?'Unpin':'Pin')}${btn('editNote',n.id,'Edit')}${btn('delNote',n.id,'Delete')}</div>`)};
 
+function hero(){
+ const d=new Date(), now=d.toTimeString().slice(0,5), mins=t=>+t.slice(0,2)*60+ +t.slice(3,5);
+ for(let i=0;i<14;i++){
+  const date=addDays(today(),i);
+  const x=agenda(date).find(({kind,item,time})=>time&&!(kind==='class'&&db.logs.some(l=>l.classId===item.id&&l.date===date&&l.status==='cancelled'))&&(i>0||(item.end||time)>now||time>=now));
+  if(!x)continue;
+  const c=x.item, m=mins(x.time)-mins(now);
+  const when=i===0?(m<=0?'Happening now':m<60?`Starts in ${m} min`:`Starts in ${Math.floor(m/60)} h ${m%60} min`):i===1?'Tomorrow':'Next up · '+nice(date);
+  const bar=i===0&&m<=0&&c.end>now?`<div class="bar"><i style="width:${Math.round(-m/(mins(c.end)-mins(x.time))*100)}%"></i></div><p>${mins(c.end)-mins(now)} min left</p>`:'';
+  return `<section class="hero"><p>${when}</p><h2>${esc(c.name||c.title)}</h2><p>${esc([span(c),c.room,c.teacher].filter(Boolean).join(' · '))}</p>${bar}${url(c.link)?`<a class="btn join" href="${esc(url(c.link))}" target="_blank" rel="noopener">Join online</a>`:''}</section>`;
+ }
+ return '';
+}
+function weekTable(){
+ const act=db.classes.filter(c=>!c.done&&c.days?.length);
+ if(!act.length)return '';
+ const used=WEEK.filter(d=>act.some(c=>c.days.includes(d)));
+ return '<h2>My week</h2><div class="week">'+used.map(d=>`<section class="${d===new Date().getDay()?'now':''}"><h3>${DAYS[d]}</h3>${act.filter(c=>c.days.includes(d)).sort((a,b)=>String(a.time).localeCompare(String(b.time))).map(c=>{const u=url(c.link),tag=u?'a':'div';return `<${tag} class="slot" style="--c:${color(c.color)}" ${u?`href="${esc(u)}" target="_blank" rel="noopener" title="Join ${esc(c.name)}"`:''}><small>${esc(span(c))}</small>${esc(c.name)}</${tag}>`}).join('')}</section>`).join('')+'</div>';
+}
 const views={
  today(){
   const now=today(), list=agenda(now);
   const pinned=db.notes.filter(n=>n.pinned);
   const past=db.logs.filter(l=>l.status!=='cancelled');
   const rate=past.length?Math.round(100*past.filter(l=>l.status==='attended').length/past.length)+'%':'–';
-  return head(new Date().toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric'}),'Your day at a glance')+
-  `<div class="stats"><div><b>${db.classes.filter(c=>!c.done).length}</b><span>active classes</span></div><div><b>${rate}</b><span>attendance</span></div><div><b>${db.notes.length}</b><span>notes</span></div></div>
+  return head(new Date().toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric'}),new Date().toLocaleDateString('en-US-u-ca-persian',{year:'numeric',month:'long',day:'numeric'}).replace(' AP',''))+
+  hero()+`<div class="stats"><div><b>${db.classes.filter(c=>!c.done).length}</b><span>active classes</span></div><div><b>${rate}</b><span>attendance</span></div><div><b>${db.notes.length}</b><span>notes</span></div></div>
   <h2>Today</h2>`+
   (list.length?`<div class="grid">${list.map(x=>slot(x,now)).join('')}</div>`
-  :empty(db.classes.length||db.events.length?'Nothing scheduled today.':`Start by adding your first class.<div class="row" style="justify-content:center"><button class="primary" data-act="addClass">Add class</button><button data-act="sample">Try sample data</button></div>`))+
+  :empty(db.classes.length||db.events.length?'Nothing scheduled today.':`Start by adding your first class.<div class="row" style="justify-content:center"><button class="primary" data-act="addClass">Add class</button></div>`))+
+  weekTable()+
   (pinned.length?`<h2>Pinned notes</h2><div class="grid">${pinned.map(noteCard).join('')}</div>`:'');
  },
  schedule(){
@@ -178,7 +266,7 @@ const views={
   return head('Classes','Everything you are taking','<button class="primary" data-act="addClass">Add class</button>')+
   (a.length?`<div class="grid">${a.map(classCard).join('')}</div>`:empty('No active classes. Add one to get started.'))+
   (f.length?`<h2>Finished classes</h2><div class="grid">${f.map(classCard).join('')}</div>`:'')+
-  `<h2>Backup</h2><p class="sub">Your data lives only in this browser. Export it now and then, or to move to another device.</p><div class="row"><button data-act="export">Export backup</button><button data-act="import">Import backup</button></div>`;
+  `<h2>Backup</h2><p class="sub">Your data lives only in this browser. Export it now and then, or to move to another device.</p><div class="row"><button data-act="export">Export backup</button><button data-act="import">Import backup</button></div><h2>Help</h2><div class="row"><button data-act="tour">Show the tour again</button></div>`;
  },
  history(){
   const list=db.logs.filter(l=>!only||l.classId===only).sort((a,b)=>b.date.localeCompare(a.date));
@@ -195,7 +283,7 @@ function filters(search){
 function drawNotes(){
  const list=db.notes.filter(n=>(!only||n.classId===only)&&(n.title+' '+n.text).toLowerCase().includes(q.toLowerCase()))
   .sort((a,b)=>(!!b.pinned-!!a.pinned)||b.date.localeCompare(a.date));
- $('#notes').innerHTML=list.length?list.map(noteCard).join(''):empty('No notes found.');
+ $('#notes').innerHTML=list.length?list.map(noteCard).join(''):empty(db.notes.length?'No notes match your search.':'No notes yet. Save homework, exam hints or anything from class.<div class="row" style="justify-content:center"><button class="primary" data-act="note">Write your first note</button></div>');
 }
 function render(){
  const page=views[location.hash.slice(1)]?location.hash.slice(1):'today';
@@ -208,12 +296,12 @@ function render(){
 function openForm(title,fields,values,done){
  $('#form').innerHTML=`<h3>${title}</h3>`+fields.map(([k,label,type,opts])=>{
   const v=values[k]??'';
-  if(type==='days')return `<label>${label}</label><div class="days">${DAYS.map((d,i)=>`<label><input type="checkbox" name="days" value="${i}" ${(v||[]).includes(i)?'checked':''}>${d}</label>`).join('')}</div>`;
+  if(type==='days')return `<label>${label}</label><div class="days">${WEEK.map(i=>`<label><input type="checkbox" name="days" value="${i}" ${(v||[]).includes(i)?'checked':''}><span>${DAYS[i]}</span></label>`).join('')}</div>`;
   let el;
   if(type==='select')el=`<select name="${k}">${opts.map(([val,t])=>`<option value="${esc(val)}" ${val===v?'selected':''}>${esc(t)}</option>`).join('')}</select>`;
   else if(type==='area')el=`<textarea name="${k}" rows="6">${esc(v)}</textarea>`;
   else el=`<input name="${k}" type="${type==='date0'?'date':type||'text'}" value="${esc(v)}" ${['name','title','date'].includes(k)?'required':''}>`;
-  return `<label>${label}${el}</label>`;
+  return `<label class="${['date','time','end','from','until','room','passcode','term','color','every'].includes(k)?'half':''}">${label}${el}</label>`;
  }).join('')+`<div class="row"><button class="primary">Save</button><button type="button" data-act="close">Cancel</button></div>`;
  $('#form').onsubmit=e=>{
   e.preventDefault();
@@ -223,7 +311,7 @@ function openForm(title,fields,values,done){
   if(out.until&&(out.from||out.date)&&out.until<(out.from||out.date))return alert('The last date is before the first date.');
   if(out.every==='2'&&!out.from)return alert('Choose a first class date so the app knows which weeks to use.');
   for(const k of ['link','material'])if(out[k]&&!url(out[k]))return alert('Links must be web addresses, such as https://zoom.us/...');
-  $('#dlg').close();done(out);
+  $('#dlg').close();done(out);toast('Saved');
  };
  $('#dlg').showModal();
 }
@@ -262,10 +350,10 @@ function ics(){
   lines.push('END:VEVENT');
  }
  for(const c of db.classes.filter(c=>!c.done&&c.days?.length))
-  add(c,c.name,c.from||today(),d=>classOn(c,d),'FREQ=WEEKLY;WKST=SU'+(c.every==='2'?';INTERVAL=2':'')+';BYDAY='+c.days.map(d=>BY[d]).join(','),db.logs.filter(l=>l.classId===c.id&&l.status==='cancelled').map(l=>l.date));
+  add(c,c.name,c.from||today(),d=>classOn(c,d),'FREQ=WEEKLY;WKST=SA'+(c.every==='2'?';INTERVAL=2':'')+';BYDAY='+c.days.map(d=>BY[d]).join(','),db.logs.filter(l=>l.classId===c.id&&l.status==='cancelled').map(l=>l.date));
  for(const e of db.events){
   const by=';BYDAY='+(e.days?.length?e.days:[day(e.date).getDay()]).map(d=>BY[d]).join(',');
-  const rule={daily:'FREQ=DAILY',weekly:'FREQ=WEEKLY;WKST=SU'+by,biweekly:'FREQ=WEEKLY;WKST=SU;INTERVAL=2'+by,monthly:'FREQ=MONTHLY'}[e.repeat];
+  const rule={daily:'FREQ=DAILY',weekly:'FREQ=WEEKLY;WKST=SA'+by,biweekly:'FREQ=WEEKLY;WKST=SA;INTERVAL=2'+by,monthly:'FREQ=MONTHLY'}[e.repeat];
   add(rule?e:{...e,until:''},e.title,e.date,d=>eventOn(e,d),rule,e.skip||[]);
  }
  lines.push('END:VCALENDAR');
@@ -286,33 +374,32 @@ function logForm(l,classId){
  openForm(l?'Edit session':'Log session',[classPick(),['date','Date','date'],['status','Status','select',[['attended','Attended'],['missed','Missed'],['cancelled','Cancelled']]],['topic','What was covered','area']],
   l||{classId:classId||db.classes[0].id,date:today(),status:'attended'},d=>upsert('logs',l,d));
 }
-function sample(){
- const d=new Date().getDay(), a=uid(), b=uid();
- db.classes.push({id:a,name:'Calculus II',teacher:'Dr. Rivera',room:'B-204',term:'Sample',days:[d],time:'09:00',color:'#3452e1'},
-  {id:b,name:'Intro to Entrepreneurship',teacher:'Prof. Chen',room:'A-110',term:'Sample',days:[d,(d+2)%7],time:'13:30',color:'#e0457b'});
- db.logs.push({id:uid(),classId:a,date:today(),status:'attended',topic:'Integration by parts'});
- db.events.push({id:uid(),title:'Study group',type:'Study session',classId:'',date:today(),time:'17:00',end:'18:00',repeat:'weekly',link:'https://example.com/meet',about:'Bring your questions.',color:'#0f9d76'});
- db.notes.push({id:uid(),classId:b,date:today(),title:'Pitch assignment',text:'Prepare a 2 minute pitch.',pinned:true});
- save();
-}
 const find=(k,id)=>db[k].find(x=>x.id===id);
-const remove=(k,id,msg)=>{if(confirm(msg)){db[k]=db[k].filter(x=>x.id!==id);save()}};
+let toastTimer;
+function toast(text,undo){
+ const t=$('#toast');clearTimeout(toastTimer);
+ t.innerHTML=`<span>${esc(text)}</span>${undo?'<button class="sm">Undo</button>':''}`;t.classList.add('show');
+ const hide=()=>{t.classList.remove('show');t.innerHTML=''};
+ if(undo)t.querySelector('button').onclick=()=>{hide();undo()};
+ toastTimer=setTimeout(hide,undo?8000:2500);
+}
+const remove=(k,id,msg)=>{const i=db[k].findIndex(x=>x.id===id);if(i<0)return;const [item]=db[k].splice(i,1);save();toast(msg,()=>{db[k].splice(i,0,item);save()})};
 
 const acts={
  addClass:()=>classForm(), editClass:id=>classForm(find('classes',id)),
  finish:id=>{const c=find('classes',id);c.done=!c.done;save()},
  delClass:id=>{if(confirm('Delete this class with its notes, events and history? To keep them, use Finish instead.')){db.classes=db.classes.filter(c=>c.id!==id);db.logs=db.logs.filter(x=>x.classId!==id);db.notes=db.notes.filter(x=>x.classId!==id);db.events=db.events.filter(x=>x.classId!==id);if(only===id)only='';save()}},
  note:id=>noteForm(null,id||only), editNote:id=>noteForm(find('notes',id)),
- delNote:id=>remove('notes',id,'Delete this note?'),
+ delNote:id=>remove('notes',id,'Note deleted'),
  pin:id=>{const n=find('notes',id);n.pinned=!n.pinned;save()},
  log:id=>logForm(null,id||only), editLog:id=>logForm(find('logs',id)),
- delLog:id=>remove('logs',id,'Delete this session?'),
- mark:(id,el)=>{const l=db.logs.find(x=>x.classId===id&&x.date===today());upsert('logs',l,{classId:id,date:today(),status:el.dataset.s,topic:l?.topic||''})},
+ delLog:id=>remove('logs',id,'Session deleted'),
+ mark:(id,el)=>{const l=db.logs.find(x=>x.classId===id&&x.date===today());if(l?.status===el.dataset.s&&!l.topic){db.logs=db.logs.filter(x=>x!==l);save();return toast('Attendance cleared')}upsert('logs',l,{classId:id,date:today(),status:el.dataset.s,topic:l?.topic||''})},
  addEvent:()=>eventForm(), editEvent:id=>eventForm(find('events',id)),
- delEvent:id=>remove('events',id,'Delete this event, including all its repeats?'),
+ delEvent:id=>remove('events',id,'Event deleted, with any repeats'),
  skip:(id,el)=>{const e=find('events',id);if(confirm('Skip only '+nice(el.dataset.date)+'?')){e.skip=[...(e.skip||[]),el.dataset.date];save()}},
  ics,
- sample, close:()=>$('#dlg').close(),
+ tour:()=>startTour(), close:()=>$('#dlg').close(),
  export:()=>download(JSON.stringify(db,null,2),'application/json','classbook-backup-'+today()+'.json'),
  import:()=>$('#file').click()
 };
@@ -332,8 +419,53 @@ let theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 try{theme=localStorage.getItem(KEY+'-theme')||theme}catch(e){}
 setTheme(theme);
 $('#theme').onclick=()=>{theme=theme==='dark'?'light':'dark';setTheme(theme);try{localStorage.setItem(KEY+'-theme',theme)}catch(e){}};
-addEventListener('hashchange',render);
+/* First-visit tour: [page, element to highlight, title, text] */
+const TOUR=[
+ ['today','','Welcome to Classbook','Your classes are already here. This short tour shows where everything is.'],
+ ['today','nav a[href="#today"]','Today','Your next class, the join button, attendance and your week.'],
+ ['schedule','nav a[href="#schedule"]','Schedule','The next 14 days. Add exams or repeating events, and export them to your calendar.'],
+ ['classes','nav a[href="#classes"]','Classes','Edit times and links, add a class, or open Manage to finish or delete one.'],
+ ['history','nav a[href="#history"]','History','Every session you mark, with what was covered.'],
+ ['notes','nav a[href="#notes"]','Notes','Write, search and pin notes. Pinned ones show on Today.'],
+ ['classes','[data-act="export"]','Keep your data safe','Your data stays in this browser. Export a backup, then import it on another device.']
+];
+let step=0;
+function showStep(){
+ const [page,sel,title,text]=TOUR[step];
+ history.replaceState(null,'','#'+page);render();
+ $('#tip').innerHTML=`<h3 id="tourTitle">${title}</h3><p>${text}</p><div class="row"><small>${step+1} of ${TOUR.length}</small>${step<TOUR.length-1?'<button class="sm" id="skipTour">Skip</button>':''}${step?'<button class="sm" id="back">Back</button>':''}<button class="primary" id="next">${step<TOUR.length-1?'Next':'Done'}</button></div>`;
+ $('#next').onclick=()=>{if(step<TOUR.length-1){step++;showStep()}else $('#tour').close()};
+ if(step)$('#back').onclick=()=>{step--;showStep()};
+ if($('#skipTour'))$('#skipTour').onclick=()=>$('#tour').close();
+ place();$('#next').focus();
+}
+function place(){
+ const sel=TOUR[step][1], el=sel&&$(sel), spot=$('#spot'), tip=$('#tip');
+ if(el)el.scrollIntoView({block:'nearest'});
+ if(el&&el.tagName!=='A')el.scrollIntoView({block:'center'});
+ const w=innerWidth,h=innerHeight,tw=tip.offsetWidth,th=tip.offsetHeight;
+ const r=el?el.getBoundingClientRect():{left:w/2,top:h/2,right:w/2,bottom:h/2,width:0,height:0};
+ spot.style.cssText=`left:${r.left-4}px;top:${r.top-4}px;width:${r.width+8}px;height:${r.height+8}px${el?'':';outline:0'}`;
+ let x=(w-tw)/2, y=(h-th)/2;
+ if(el){
+  if(w>700&&r.right<260){x=r.right+18;y=r.top}
+  else{x=r.left+r.width/2-tw/2;y=r.top>th+24?r.top-th-16:r.bottom+16}
+ }
+ tip.style.left=Math.max(16,Math.min(x,w-tw-16))+'px';tip.style.top=Math.max(16,Math.min(y,h-th-16))+'px';
+}
+function startTour(){step=0;$('#tour').showModal();showStep()}
+$('#tour').addEventListener('close',()=>{
+ try{localStorage.setItem(KEY+'-toured','1')}catch(e){}
+ history.replaceState(null,'','#today');render();scrollTo(0,0);
+});
+addEventListener('resize',()=>{if($('#tour').open)place()});
+addEventListener('hashchange',()=>{render();scrollTo(0,0);const m=$('#app');m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter')});
+const refresh=()=>{if(!$('#dlg').open&&!$('#tour').open&&!document.hidden&&(location.hash===''||location.hash==='#today'))render()};
+setInterval(refresh,60000);document.addEventListener('visibilitychange',refresh);
 render();
+let toured=null;
+try{toured=localStorage.getItem(KEY+'-toured')}catch(e){}
+if(!toured)startTour();
 </script>
 </body>
 </html>
