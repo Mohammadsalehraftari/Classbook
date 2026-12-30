@@ -1,44 +1,34 @@
-# Classbook
+# Sawl
 
-A simple class planner for college, built as a single static HTML page. No install, no build step, no server.
+A class planner for college. A static site: no server, no build step, no account.
 
 ## Features
-
-- **Today:** your next class with a countdown, one-tap attendance and a weekly timetable
-- **First-visit tour**, replayable from the Classes page
-- Weeks start on Saturday, with the Persian date shown
-- **Schedule:** the next 14 days, with one-time and repeating events (daily, weekly, every 2 weeks, monthly)
-- **Classes:** professor, room, times, meeting link and passcode, course materials and description
-- **History:** logged sessions and what was covered
-- **Notes:** search, pin and filter by class
-- **Calendar export:** an `.ics` file for Google Calendar or your phone
-- **Backup:** export and import your data between devices
-- Dark mode and a phone-friendly layout
-
-## Run it
-
-Open `index.html` in a browser.
+- Live clock with Gregorian and Persian dates
+- Status card for the current and next class, with a progress bar
+- Weekly timetable (weeks start on Saturday)
+- Postpone or move a single class session, with clash warning and undo
+- Attendance, reminders for unmarked classes, absence limits
+- Exams and homework countdown
+- Notes (Persian and English), class colors, university website button
+- Semester dates and holidays
+- Reminders before classes and events (5 to 60 minutes), and the day before exams and homework
+- Calendar export (`.ics`) and backup export/import
+- Light and dark glass design, installable, works offline
 
 ## Deploy on GitHub Pages
+1. Upload **all** of these to the root of the repository: `index.html`, `sw.js`, `manifest.webmanifest`, `icon-192.png`, `icon-512.png`, `README.md`.
+2. **Settings → Pages → Deploy from a branch**, choose `main` and `/ (root)`, then save.
 
-1. Upload `index.html` and `README.md` to a repository (it must be public on a free account).
-2. Go to **Settings → Pages**.
-3. Choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
-4. The site will appear at `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`.
+## Install
+- Android or desktop Chrome: browser menu → **Install app** / **Add to Home screen**.
+- iPhone: Safari → **Share** → **Add to Home Screen**.
 
-## Move data to another device
+Open the site once while online before using it offline.
 
-1. Open **Classes** and select **Export backup**.
-2. Send the `.json` file to the other device.
-3. Open the site there, go to **Classes**, select **Import backup** and choose the file.
+## Backup and moving devices
+**Settings → Export backup**, send the file to the other device, then **Settings → Import backup**. Importing replaces the data there. There is no automatic sync.
 
-Importing replaces the data on that device. It does not merge.
-
-## Privacy and limits
-
-- `index.html` has class names, professors, times and class links built in (the `MINE` list in the code). Anyone who can see the site or repository can read them.
-- Data is stored in your browser (`localStorage`). Clearing site data deletes it, so export backups regularly.
-- Backup and calendar files can contain meeting links and passcodes. **Do not commit them to the repository.**
-- There is no automatic sync between devices.
-- The app does not send notifications. Use the calendar export for reminders. It is a one-time copy, and re-importing may create duplicates.
-- Fonts load from Google Fonts. Without a connection, system fonts are used.
+## Privacy
+- `index.html` contains a built-in setup (the `HELAS` block): class names, professors, times, class links and the university link. **Anyone who can see the site or repository can read them.** Choosing "Start fresh" does not hide them.
+- Your notes and attendance stay in your browser. Never commit backup or calendar files.
+- Notifications work only while the app is open or running in the background (there is no server). Phones may pause background apps, so use the calendar export for anything important. Turn them on in **Settings**. On iPhone, install the app first (iOS 16.4 or later).
