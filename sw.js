@@ -1,6 +1,6 @@
 /* Offline support. Online visits always get the newest files; the saved copy is used when offline or very slow. */
-const CACHE='classbook-v3';
-const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+const CACHE='classbook-v7';
+const FILES=['./','index.html','fa.js','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('classbook-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 /* Tapping a reminder opens the app */
