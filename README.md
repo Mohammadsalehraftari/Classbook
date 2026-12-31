@@ -4,6 +4,8 @@ A class planner for college. A static site: no server, no build step, no account
 
 ## Features
 - English and Persian (فارسی), with full right-to-left layout. Choose on first visit, change in Settings
+- A + button on every page to add homework, an exam, a note or a class
+- Short forms with "More options", compact schedule and history, two columns on a computer
 - Live clock with Gregorian and Persian dates
 - Status card for the current and next class, with a progress bar
 - Weekly timetable (weeks start on Saturday)

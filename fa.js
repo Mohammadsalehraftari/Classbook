@@ -1,5 +1,15 @@
 /* Persian text for Sawl. Keys are the English text used in index.html; {name} parts are filled in by the app. */
 window.SAWL_FA={
+'Quick note':'یادداشت',
+'Add':'افزودن',
+'More':'بیشتر',
+'More options':'گزینه‌های بیشتر',
+'Homework':'تکلیف',
+'Due soon':'کارهای پیش رو',
+'No homework or exams saved.':'هنوز تکلیف یا امتحانی ثبت نشده.',
+'Add homework':'افزودن تکلیف',
+'Add exam':'افزودن امتحان',
+'All done. Nothing is waiting.':'همه انجام شده. کاری نمانده.',
 'Today':'امروز','Schedule':'برنامه','Classes':'کلاس‌ها','History':'سوابق','Notes':'یادداشت‌ها','Settings':'تنظیمات','Main':'منوی اصلی','Toggle light or dark theme':'تغییر پوسته روشن و تاریک',
 'Sun':'یکشنبه','Mon':'دوشنبه','Tue':'سه‌شنبه','Wed':'چهارشنبه','Thu':'پنجشنبه','Fri':'جمعه','Sat':'شنبه',
 'Blue':'آبی','Violet':'بنفش','Pink':'صورتی','Red':'قرمز','Orange':'نارنجی','Gold':'طلایی','Green':'سبز','Teal':'سبزآبی','Sky':'آسمانی','Brown':'قهوه‌ای','Custom':'دلخواه','Custom color':'رنگ دلخواه','Pick a custom color':'انتخاب رنگ دلخواه',

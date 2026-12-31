@@ -157,6 +157,90 @@ input[type=checkbox].box{width:20px;height:20px;flex:none;accent-color:var(--acc
 .meter{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0}.meter i{display:block;height:100%;background:var(--accent)}.meter.near i{background:#e0a100}.meter.full i{background:var(--danger)}
 .advice{font-weight:400}.advice button{flex:none;white-space:nowrap}.advice div{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:.82rem;color:var(--mute)}
 #lang{width:min(380px,92vw);text-align:center}#lang .row{justify-content:center}
+
+/* ───────── Look: calmer glass, clearer edges, one focus per screen ───────── */
+:root{--glass:rgb(250 251 253/.78);--edge:rgb(255 255 255/.9);--line:rgb(40 46 70/.14);--mute:#474e64;--shadow:0 1px 2px rgb(20 24 50/.07),0 12px 28px -22px rgb(20 24 50/.55)}
+:root[data-theme=dark]{--glass:rgb(48 52 66/.72);--edge:rgb(255 255 255/.15);--line:rgb(255 255 255/.15);--mute:#c3c8d9;--shadow:0 1px 2px #0005,0 14px 30px -22px #000}
+body::before{opacity:.45}
+.glass,.card,.panel,nav,#tools{box-shadow:var(--shadow);border-color:var(--edge)}
+.card,.panel,.weekwrap{border-radius:18px}
+h1{font-size:1.75rem}h2{font-size:1.08rem}
+header{margin-bottom:16px}.title{margin:22px 0 10px}.title::after{display:none}.title>:not(h2){margin-inline-start:auto!important}
+button.quiet,.ib{background:transparent;border-color:transparent}
+button.quiet{color:var(--accent);padding-inline:8px}
+.ib{width:38px;height:38px;min-height:38px;padding:0;border-radius:12px;flex:none}
+.ib:hover{background:var(--field)}.ib.danger{color:var(--danger)}.ib.sel{background:var(--mark);border-color:var(--mark)}
+.card .row{margin-top:10px;gap:6px}
+.card .row .end{margin-inline-start:auto;display:flex;gap:2px}
+.card p.meta{font-size:.84rem}
+
+/* Today */
+.top{align-items:center;margin-bottom:14px}
+#clock{font-size:2.1rem}
+.top p{margin-top:2px;font-size:.9rem}
+.hero{margin-bottom:0}
+.today{display:flex;flex-direction:column}
+.today .col-main,.today .col-side{display:contents}
+.today .sec>.title{margin-top:22px}
+.stats{display:flex;justify-content:space-around;gap:8px;margin-top:22px;padding:9px 12px;border-radius:14px}
+.stats>*{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;border-radius:0;display:flex;gap:6px;align-items:baseline}
+.stats b{font-size:1.05rem;display:inline}
+.group{border-radius:18px;padding:4px 0;box-shadow:var(--shadow)}
+.group .line{border-radius:0;padding:9px 14px;flex-wrap:nowrap}
+.group .line+.line{border-top:1px solid var(--line)}
+.group .line .grow{min-width:0}
+.group>p{margin:0;padding:6px 14px}
+.group details{padding:0 14px}.group details .line{padding-inline:0}
+.line b{overflow-wrap:anywhere}
+.acts{display:flex;gap:2px;flex:none}
+button.line{width:100%;justify-content:flex-start;text-align:start;font:inherit;min-height:52px;border:0;background:transparent;color:var(--ink)}
+button.line:hover{background:var(--field)}button.line:active{transform:none}
+button.line .when{flex:none;min-width:46px;font-size:.85rem;font-weight:600;font-variant-numeric:tabular-nums}
+button.line.done .grow{text-decoration:line-through;opacity:.6}
+.group .line>i{min-height:30px}
+.pop{animation:pop .45s ease-out}@keyframes pop{40%{scale:1.03;background:color-mix(in srgb,var(--mark) 55%,transparent)}}
+.empty{border:0;background:var(--glass);border-radius:18px;padding:22px}
+.empty>svg{width:30px;height:30px;color:var(--accent);display:block;margin:0 auto 6px}
+.empty .row{justify-content:center}
+
+/* Add button and menu */
+#add{position:fixed;inset-inline-end:24px;bottom:24px;width:56px;height:56px;border-radius:19px;background:var(--accent);border:0;color:var(--onaccent);box-shadow:0 14px 26px -12px var(--accent);z-index:4;transition:translate .2s}
+#add svg{width:26px;height:26px;stroke-width:2.4}
+body:has(#toast.show) #add{translate:0 -62px}
+.menu{display:grid;gap:4px;margin-top:10px}
+.menu button,.menu a{justify-content:flex-start;min-height:48px;gap:12px;background:transparent;border-color:transparent;font-size:1rem}
+.menu button:hover,.menu a:hover{background:var(--field)}
+.more{margin-top:14px}.more>summary{cursor:pointer;color:var(--accent);font-weight:600;padding:6px 0}
+
+@media(min-width:1100px){
+ main{max-width:1240px}
+ .today{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);column-gap:22px;align-items:start}
+ .today>.top{grid-column:1/-1}
+ .today .col-main,.today .col-side{display:flex;flex-direction:column;min-width:0}
+ .today .col-side .stats{margin-top:0}
+ .today .col-side .sec>.title{margin-top:20px}
+ .today .sec{order:0!important}.today .col-side .stats{order:-1!important}
+}
+@media(max-width:760px){
+ nav{box-shadow:0 10px 30px -14px #0008}
+ main{padding-bottom:160px}
+ #add{inset-inline-end:14px;bottom:calc(84px + env(safe-area-inset-bottom))}
+ #dlg{margin:auto 0 0;width:100%;max-width:100%;border-radius:24px 24px 0 0;max-height:92dvh;animation:up .25s ease-out}
+ .formbar{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+ .top{flex-wrap:nowrap}
+ .school{width:44px;height:44px;padding:0;flex:none}.school span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .tt{grid-template-columns:32px repeat(var(--n),minmax(0,1fr));min-width:0;column-gap:2px}
+ .weekwrap{padding:6px 4px}
+ .tt .dh{font-size:.7rem;overflow:hidden}.tt .dh small{font-size:.6rem}
+ .hours span{inset-inline-end:2px;font-size:.6rem}
+ .blk{font-size:.58rem;padding:2px;border-inline-start-width:3px;border-radius:7px}.blk small{font-size:.56rem}
+ #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@keyframes up{from{translate:0 40px;opacity:0}}
+dialog[open]{animation:in .2s ease-out}
+@media(max-width:760px){#dlg[open]{animation:up .25s ease-out}}
+#tour[open]{animation:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
@@ -174,6 +258,7 @@ input[type=checkbox].box{width:20px;height:20px;flex:none;accent-color:var(--acc
  </div>
 </nav>
 <main id="app"></main>
+<button type="button" id="add" data-act="quick" aria-label="Add" title="Add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 <dialog id="dlg"></dialog>
 <dialog id="welcome" aria-labelledby="hi"></dialog>
 <dialog id="lang" aria-labelledby="langTitle"></dialog>
@@ -362,13 +447,24 @@ const icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg
 const attrs=x=>`data-id="${esc(x.kind==='class'?x.c.id:x.e.id)}" data-date="${x.date}" data-orig="${x.orig}" data-kind="${x.kind}"`;
 const btn=(act,id,text,extra='',label='')=>`<button type="button" class="sm ${extra}" data-act="${act}" data-id="${esc(id)}" ${label?`aria-label="${esc(label)}"`:''}>${text}</button>`;
 const card=(c,inner)=>`<article class="card" style="--c:${color(c)}">${inner}</article>`;
-const empty=x=>`<div class="empty">${x}</div>`;
+const ICON={plus:'M12 5v14M5 12h14',note:'M6 3h9l4 4v14H6zM9 11h7M9 15h7',later:'M12 4a8 8 0 1 1-7.4 5M4 4v5h5M12 8v4l3 2',edit:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',trash:'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13',pin:'M9 4h6l-1 6 3 4H7l3-4zM12 14v6',dots:'M5 12h.01M12 12h.01M19 12h.01',yes:'M5 13l4 4 10-10',no:'M6 6l12 12M18 6L6 18',off:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM6.5 6.5l11 11',task:'M5 5h14v14H5zM8 12l3 3 5-6',cap:'M3 9l9-5 9 5-9 5zM7 12v5c3 2 7 2 10 0v-5',book:'M4 5h6l2 2 2-2h6v13h-6l-2 2-2-2H4zM12 7v13',sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2'};
+const ib=(act,id,pic,label,extra='',more='')=>`<button type="button" class="ib ${extra}" data-act="${act}" data-id="${esc(id)}" aria-label="${esc(label)}" title="${esc(label)}" ${more}>${icon(ICON[pic])}</button>`;
+const empty=(x,pic)=>`<div class="empty">${pic?icon(ICON[pic]):''}${x}</div>`;
+const item=(act,id,pic,label,extra='')=>`<button type="button" class="${extra}" data-act="${act}" data-id="${esc(id)}">${icon(ICON[pic])}${label}</button>`;
+/* A small window with a title and whatever is inside */
+function panelBox(heading,body){
+ delete dlg().dataset.dirty;
+ dlg().innerHTML=`<h3 dir="auto">${esc(heading)}</h3>${body}<div class="row"><button type="button" data-act="close">${t('Close')}</button></div>`;
+ if(!dlg().open)dlg().showModal();
+ enhance(dlg());
+}
 const head=(a,b,c='')=>`<header><div><h1>${a}</h1><p class="sub">${b}</p></div><div class="row">${c}</div></header>`;
 const h2=(a,extra='')=>`<div class="title"><h2>${a}</h2>${extra}</div>`;
 /* Long content is clipped by enhance() and gets a Show more button */
 const fold=(key,inner)=>`<div class="fold" data-k="${esc(key)}"><div class="fold-body">${inner}</div></div>`;
 const extras=x=>`${x.passcode?`<p>${esc(t('Meeting code: {code}',{code:'\u2066'+x.passcode+'\u2069'}))}</p>`:''}${x.email?`<p>${t('Email:')} <a dir="ltr" href="mailto:${esc(x.email)}">${esc(x.email)}</a></p>`:''}${x.about?fold('a'+x.id,`<p class="body" dir="auto">${esc(x.about)}</p>`):''}`;
 const links=x=>(url(x.link)?`<a class="btn sm join" href="${esc(url(x.link))}" target="_blank" rel="noopener">${t('Join online')}</a>`:'')+(url(x.material)?`<a class="btn sm" href="${esc(url(x.material))}" target="_blank" rel="noopener">${t('Materials')}</a>`:'');
+const quickMarks=x=>`<span class="acts">${[['attended','yes'],['missed','no'],['cancelled','off']].map(([v,p])=>ib('mark',x.c.id,p,t(v[0].toUpperCase()+v.slice(1)),logFor(x)?.status===v?'sel':'',`data-date="${x.date}" data-orig="${x.orig}" data-s="${v}"`)).join('')}</span>`;
 const marks=x=>['attended','missed','cancelled'].map(v=>`<button type="button" class="sm ${logFor(x)?.status===v?'sel':''}" aria-pressed="${logFor(x)?.status===v}" data-act="mark" ${attrs(x)} data-s="${v}">${t(v[0].toUpperCase()+v.slice(1))}</button>`).join('');
 const task=e=>['Assignment','Exam'].includes(e.type);
 /* Time left until a dated item */
@@ -392,15 +488,15 @@ function sessionCard(x){
  if(x.kind==='class'){
   const c=x.c, past=x.date<=today(), l=logFor(x);
   return card(c.color,`<h3 dir="auto">${esc(c.name)}${x.moved?`<span class="tag">${t('Moved')}</span>`:''}</h3><p>${esc([span(x),own(c.room),own(c.teacher)].filter(Boolean).join(' · '))}</p>${x.moved?`<p>${esc(t('Was {date}',{date:nice(x.orig)}))}</p>`:''}${l&&!past?`<p>${t(l.status)}</p>`:''}
-  <div class="row">${links(c)}${past?marks(x):''}</div><div class="row">${btn('note',c.id,t('Add note'))}<button type="button" class="sm" data-act="postpone" ${attrs(x)}>${x.moved?t('Change time'):t('Postpone')}</button>${x.moved?btn('unmove',x.moved.id,t('Move back')):''}</div>`);
+  ${past?`<div class="row">${marks(x)}</div>`:''}<div class="row">${links(c)}${btn('note',c.id,t('Add note'),'quiet')}<button type="button" class="sm quiet" data-act="postpone" ${attrs(x)}>${x.moved?t('Change time'):t('Postpone')}</button>${x.moved?btn('unmove',x.moved.id,t('Move back'),'quiet'):''}</div>`);
  }
  const e=x.e, done=e.done.includes(x.date);
  return card(hue(x),`<h3 dir="auto">${esc(e.title)}${done?`<span class="tag">${t('Done')}</span>`:''}</h3><p>${esc([t(e.type),span(x),own(e.room),own(x.c?.name)].filter(Boolean).join(' · '))}</p>${task(e)&&!done&&x.date>=today()?`<p><b>${until(x.date,e.time)}</b></p>`:''}${extras(e)}${prep(e)}
- ${task(e)?`<div class="row"><label style="margin:0;display:flex;gap:8px;align-items:center"><input type="checkbox" class="box" data-act="done" ${attrs(x)} ${done?'checked':''}>${t('Done')}</label></div>`:''}<div class="row">${links(e)}${btn('editEvent',e.id,t('Edit'))}${e.repeat!=='none'?`<button type="button" class="sm" data-act="skip" ${attrs(x)}>${t('Skip this date')}</button>`:''}${btn('delEvent',e.id,e.repeat!=='none'?t('Delete series'):t('Delete'),'danger')}</div>`);
+ ${task(e)?`<div class="row"><label style="margin:0;display:flex;gap:8px;align-items:center"><input type="checkbox" class="box" data-act="done" ${attrs(x)} ${done?'checked':''}>${t('Done')}</label></div>`:''}<div class="row">${links(e)}${btn('editEvent',e.id,t('Edit'),'quiet')}${e.repeat!=='none'?`<button type="button" class="sm quiet" data-act="skip" ${attrs(x)}>${t('Skip this date')}</button>`:''}${btn('delEvent',e.id,e.repeat!=='none'?t('Delete series'):t('Delete'),'quiet danger')}</div>`);
 }
 
 /* ───────── Today ───────── */
-let heroAt=0, weekShift=0;
+let heroAt=0, weekShift=0, justDone='';
 function clockHTML(){
  const d=new Date();
  return `${hm(d)}<small>${String(d.getSeconds()).padStart(2,'0')}</small>`;
@@ -451,11 +547,12 @@ function countdown(){
    rows.push({e,d,i});
   }
  }
- if(!rows.length&&!finished.length)return '';
+ const addBtn=`<button type="button" class="sm quiet" data-act="newTask" data-id="Assignment">${icon(ICON.plus)}${t('Add')}</button>`;
+ if(!rows.length&&!finished.length)return h2(t('Due soon'))+empty(`${t('No homework or exams saved.')}<div class="row"><button type="button" data-act="newTask" data-id="Assignment">${t('Add homework')}</button><button type="button" data-act="newTask" data-id="Exam">${t('Add exam')}</button></div>`,'task');
  const hueOf=e=>color(e.classId?cls(e.classId).color:e.color);
- const row=({e,d,i},done)=>`<div class="line glass ${done?'done':''}" style="--c:${hueOf(e)}"><i></i><input type="checkbox" class="box" aria-label="${t('Mark as done')}" data-act="done" data-id="${esc(e.id)}" data-date="${d}" ${done?'checked':''}><div class="grow"><b dir="auto">${esc(e.title)}</b><small>${t(e.type)} · ${esc(nice(d))}${e.time?' · '+ltr(e.time):''}${e.checklist.length?' · '+t('Prepared {a} of {b}',{a:e.checklist.filter(x=>x.done).length,b:e.checklist.length}):''}</small></div>${done?'':`<span class="${i<=1?'warn':''}">${until(d,e.time)}</span><button type="button" class="sm" data-act="open" data-kind="event" data-id="${esc(e.id)}" data-date="${d}" data-orig="${d}">${t('Study')}</button>`}</div>`;
- return h2(t('Exams and homework'))+'<div class="list">'+rows.slice(0,6).map(r=>row(r)).join('')+
- (finished.length?`<details><summary class="hint">${t('Completed ({n})',{n:finished.length})}</summary><div class="list">${finished.slice(-10).map(r=>row(r,true)).join('')}</div></details>`:'')+'</div>';
+ const row=({e,d,i},done)=>`<div class="line ${done?'done':''} ${justDone===e.id+d?'pop':''}" style="--c:${hueOf(e)}"><i></i><input type="checkbox" class="box" aria-label="${t('Mark as done')}" data-act="done" data-id="${esc(e.id)}" data-date="${d}" ${done?'checked':''}><div class="grow"><b dir="auto">${esc(e.title)}</b><small>${t(e.type)} · ${esc(nice(d))}${e.time?' · '+ltr(e.time):''}${e.checklist.length?' · '+t('Prepared {a} of {b}',{a:e.checklist.filter(x=>x.done).length,b:e.checklist.length}):''}</small></div>${done?'':`<span class="${i<=1?'warn':''}">${until(d,e.time)}</span><button type="button" class="ib" data-act="open" data-kind="event" data-id="${esc(e.id)}" data-date="${d}" data-orig="${d}" aria-label="${t('Study')}" title="${t('Study')}">${icon(ICON.book)}</button>`}</div>`;
+ return h2(t('Due soon'),addBtn)+'<div class="group glass">'+(rows.length?rows.slice(0,6).map(r=>row(r)).join(''):`<p class="sub">${t('All done. Nothing is waiting.')}</p>`)+
+ (finished.length?`<details><summary class="hint">${t('Completed ({n})',{n:finished.length})}</summary><div>${finished.slice(-10).map(r=>row(r,true)).join('')}</div></details>`:'')+'</div>';
 }
 function warnings(){
  const at=db.classes.filter(c=>!c.done).map(c=>({c,a:absence(c)})).filter(x=>x.a.state!=='ok');
@@ -465,45 +562,53 @@ function warnings(){
 function reminders(){
  const all=unmarked();
  if(!all.length)return '';
- return h2(t('Did you attend?'),btn('dismiss','all',t('Dismiss all')))+'<div class="list">'+all.slice(0,4).map(x=>`<div class="line glass" style="--c:${hue(x)}"><i></i><div class="grow"><b dir="auto">${esc(x.c.name)}</b><small>${esc(nice(x.date))} · ${ltr(x.time)}</small></div>${marks(x)}</div>`).join('')+(all.length>4?`<p class="sub">${t('and {n} more',{n:all.length-4})}</p>`:'')+'</div>';
+ return h2(t('Did you attend?'),btn('dismiss','all',t('Dismiss all'),'quiet'))+'<div class="group glass">'+all.slice(0,4).map(x=>`<div class="line" style="--c:${hue(x)}"><i></i><div class="grow"><b dir="auto">${esc(x.c.name)}</b><small>${esc(nice(x.date))} · ${ltr(x.time)}</small></div>${quickMarks(x)}</div>`).join('')+(all.length>4?`<p class="sub">${t('and {n} more',{n:all.length-4})}</p>`:'')+'</div>';
+}
+const sec=(order,inner)=>inner?`<div class="sec" style="order:${order}">${inner}</div>`:'';
+/* One line in the schedule: tap it for the details and actions */
+function lineRow(x){
+ const ev=x.kind==='event', done=ev&&x.e.done.includes(x.date), name=title(x);
+ const sub=ev?[t(x.e.type),own(x.c?.name),own(x.e.room)]:[own(x.c.teacher),own(x.c.room)];
+ return `<button type="button" class="line ${done||off(x)?'done':''}" style="--c:${hue(x)}" data-act="open" ${attrs(x)}><i></i><span class="when">${x.time?ltr(x.time):'—'}</span><span class="grow"><b dir="auto">${esc(name)}${x.moved?`<span class="tag">${t('Moved')}</span>`:''}</b><small>${esc(sub.filter(Boolean).join(' · '))}</small></span>${arrow(true)}</button>`;
 }
 const views={
  today(){
   const td=today(), items=sessions(td), pinned=db.notes.filter(n=>n.pinned), a=attendance(), uni=url(db.settings.uniUrl);
   const none=!db.classes.length&&!db.events.length;
   const dateLine=rtl()?`${fmt(td,{weekday:'long'},'fa-IR')} ${persian(td,true)} <span>· ${fmt(td,{month:'long',day:'numeric'})}</span>`:`${esc(fmt(td,{weekday:'long',month:'long',day:'numeric'}))} <span>· ${esc(persian(td,true))}</span>`;
-  return `<div class="top"><div><div id="clock" role="timer" aria-label="${t('Current time')}">${clockHTML()}</div><p>${dateLine}</p></div>${uni?`<a class="btn glass" href="${esc(uni)}" target="_blank" rel="noopener">${icon('M3 9l9-5 9 5-9 5zM7 12v5c3 2 7 2 10 0v-5M21 9v6')}<span dir="auto">${esc(db.settings.uniName||t('University'))}</span></a>`:''}</div>`+
-  hero()+
-  (none?empty(`${t('Start by adding your first class.')}<div class="row" style="justify-content:center"><button type="button" class="primary" data-act="addClass">${t('Add class')}</button></div>`)+countdown():
-  `<div class="stats"><div><b>${num(db.classes.filter(c=>!c.done).length)}</b><span>${t('active classes')}</span></div><div><b>${num(a.rate)}</b><span>${t('attendance')}</span></div><div><b>${num(db.notes.length)}</b><span>${t('notes')}</span></div></div>`+
-  warnings()+countdown()+h2(t('Today'))+(holiday(td)?`<p class="sub">${t('Holiday: regular classes are hidden.')}</p>`:'')+
-  (items.length?`<div class="grid">${items.map(sessionCard).join('')}</div>`:empty(t('Nothing scheduled today.')))+
-  reminders()+week())+
-  (pinned.length?h2(t('Pinned notes'))+`<div class="grid">${pinned.map(noteCard).join('')}</div>`:'');
+  const top=`<div class="top"><div><div id="clock" role="timer" aria-label="${t('Current time')}">${clockHTML()}</div><p>${dateLine}</p></div>${uni?`<a class="btn glass school" href="${esc(uni)}" target="_blank" rel="noopener" title="${esc(db.settings.uniName||t('University'))}">${icon(ICON.cap)}<span dir="auto">${esc(db.settings.uniName||t('University'))}</span></a>`:''}</div>`;
+  const notes=pinned.length?h2(t('Pinned notes'))+`<div class="grid">${pinned.map(noteCard).join('')}</div>`:'';
+  if(none)return top+empty(`${t('Start by adding your first class.')}<div class="row"><button type="button" class="primary" data-act="addClass">${t('Add class')}</button></div>`,'book')+countdown()+notes;
+  const classes=h2(t('Today'))+(holiday(td)?`<p class="sub">${t('Holiday: regular classes are hidden.')}</p>`:'')+(items.length?`<div class="grid">${items.map(sessionCard).join('')}</div>`:empty(t('Nothing scheduled today.'),'sun'));
+  const stats=`<div class="stats glass" style="order:8"><div><b>${num(db.classes.filter(c=>!c.done).length)}</b><span>${t('active classes')}</span></div><div><b>${num(a.rate)}</b><span>${t('attendance')}</span></div><div><b>${num(db.notes.length)}</b><span>${t('notes')}</span></div></div>`;
+  return `<div class="today">${top}<div class="col-main">${sec(1,hero())}${sec(4,classes)}${sec(5,reminders())}${sec(6,week())}</div><div class="col-side">${stats}${sec(2,warnings())}${sec(3,countdown())}${sec(7,notes)}</div></div>`;
  },
  schedule(){
   const td=today();let out='';
   for(let i=0;i<14;i++){
-   const d=addDays(td,i), items=sessions(d);
-   if(items.length||holiday(d))out+=h2(`${i===0?t('Today')+' · ':i===1?t('Tomorrow')+' · ':''}${esc(nice(d))}${holiday(d)?`<span class="tag">${t('Holiday')}</span>`:''}`)+`<div class="grid">${items.map(sessionCard).join('')}</div>`;
+   const d=addDays(td,i), items=sessions(d).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
+   if(items.length||holiday(d))out+=h2(`${i===0?t('Today')+' · ':i===1?t('Tomorrow')+' · ':''}${esc(nice(d))}${holiday(d)?`<span class="tag">${t('Holiday')}</span>`:''}`)+(items.length?`<div class="group glass">${items.map(lineRow).join('')}</div>`:'');
   }
   const later=db.events.filter(e=>e.repeat==='none'&&e.date>addDays(td,13)).sort((a,b)=>a.date.localeCompare(b.date));
-  return head(t('Schedule'),t('The next 14 days'),`<button type="button" class="primary" data-act="addEvent">${t('Add event')}</button><button type="button" data-act="ics">${t('Export to calendar')}</button>`)+
-  (out||empty(t('Nothing in the next 14 days. Add a class or an event.')))+
-  (later.length?h2(t('Later'))+'<div class="grid">'+later.map(e=>sessionCard({kind:'event',e,c:e.classId?cls(e.classId):null,date:e.date,orig:e.date,time:e.time,end:e.end}).replace('</h3>',`</h3><p><b>${esc(nice(e.date))}</b></p>`)).join('')+'</div>':'');
+  return head(t('Schedule'),t('The next 14 days'),`<button type="button" class="primary" data-act="addEvent">${t('Add event')}</button><button type="button" class="quiet" data-act="ics">${t('Export to calendar')}</button>`)+
+  (out||empty(t('Nothing in the next 14 days. Add a class or an event.'),'sun'))+
+  (later.length?h2(t('Later'))+'<div class="group glass">'+later.map(e=>lineRow({kind:'event',e,c:e.classId?cls(e.classId):null,date:e.date,orig:e.date,time:e.time,end:e.end}).replace('<small>',`<small>${esc(nice(e.date))} · `)).join('')+'</div>':'');
  },
  classes(){
   const a=db.classes.filter(c=>!c.done), f=db.classes.filter(c=>c.done);
   return head(t('Classes'),t('Everything you are taking'),`<button type="button" class="primary" data-act="addClass">${t('Add class')}</button>`)+
-  `<div class="grid">${a.length?a.map(classCard).join(''):empty(t('No active classes. Add one to get started.'))}</div>`+
+  `<div class="grid">${a.length?a.map(classCard).join(''):empty(t('No active classes. Add one to get started.'),'book')}</div>`+
   (f.length?h2(t('Finished classes'))+`<div class="grid">${f.map(classCard).join('')}</div>`:'');
  },
  history(){
   const logs=db.logs.filter(l=>!only||l.classId===only).sort((a,b)=>b.date.localeCompare(a.date));
   const moved=db.changes.filter(x=>!only||x.classId===only).sort((a,b)=>b.newDate.localeCompare(a.newDate));
+  const weeks=new Map();
+  for(const l of logs){const w=weekStart(l.date);if(!weeks.has(w))weeks.set(w,[]);weeks.get(w).push(l)}
+  const logRow=l=>{const c=cls(l.classId);return `<button type="button" class="line" style="--c:${color(c.color)}" data-act="logMenu" data-id="${esc(l.id)}"><i></i><span class="grow"><b dir="auto">${esc(c.name)}</b><small>${esc(nice(l.date))}${l.topic?' · '+esc(own(l.topic.split('\n')[0].slice(0,60))):''}</small></span><span class="${l.status==='missed'?'warn':'sub'}">${t(l.status)}</span></button>`};
   return head(t('History'),t('Every session you have logged'),`<button type="button" class="primary" data-act="log">${t('Log session')}</button>`)+filters(false)+
-  (moved.length?h2(t('Postponed'))+'<div class="list">'+moved.map(x=>{const c=cls(x.classId);return `<div class="line glass" style="--c:${color(c.color)}"><i></i><div class="grow"><b dir="auto">${esc(c.name)}</b><small>${esc(nice(x.date))} ${rtl()?'←':'→'} ${esc(nice(x.newDate))} ${span(x)}</small></div>${btn('unmove',x.id,t('Move back'))}</div>`}).join('')+'</div>'+h2(t('Sessions')):'')+
-  `<div class="grid">${logs.length?logs.map(logCard).join(''):empty(t('No sessions here yet. Mark a class on Today or log one.'))}</div>`;
+  (moved.length?h2(t('Postponed'))+'<div class="group glass">'+moved.map(x=>{const c=cls(x.classId);return `<div class="line" style="--c:${color(c.color)}"><i></i><div class="grow"><b dir="auto">${esc(c.name)}</b><small>${esc(nice(x.date))} ${rtl()?'←':'→'} ${esc(nice(x.newDate))} ${span(x)}</small></div>${btn('unmove',x.id,t('Move back'),'quiet')}</div>`}).join('')+'</div>':'')+
+  (logs.length?[...weeks].map(([w,list])=>h2(esc(t('Week of {date}',{date:persian(w)})))+`<div class="group glass">${list.map(logRow).join('')}</div>`).join(''):empty(t('No sessions here yet. Mark a class on Today or log one.'),'later'));
  },
  notes(){return head(t('Notes'),t('Lecture notes, homework, reminders'),`<button type="button" class="primary" data-act="note">${t('Add note')}</button>`)+filters(true)+'<div class="grid" id="notes"></div>'},
  settings(){
@@ -523,11 +628,10 @@ function classCard(c){
  return card(c.color,`<h3 dir="auto">${esc(c.name)}</h3><p>${esc([own(c.teacher),own(c.room),c.units?t('{n} units',{n:c.units}):''].filter(Boolean).join(' · '))}</p>
  <p>${esc(WEEK.filter(d=>c.days.includes(d)).map(d=>t(DAYS[d])).join(rtl()?'، ':', '))} ${span(c)}${c.every==='2'?' · '+t('every 2 weeks'):''} ${c.term?'· '+esc(own(c.term)):''}</p>
  <p>${a.total?t('{rate} attendance',{rate:a.rate}):t('No attendance yet')}</p>
- <p class="${ab.state==='ok'?'':'warn'}">${t('Absences: {used} of {limit}',{used:ab.used,limit:ab.limit})} · ${absenceText(ab)}</p><div class="meter ${ab.state==='near'?'near':ab.state==='ok'?'':'full'}"><i style="width:${pct}%"></i></div><p><small>${t(ab.custom?'your limit':'default limit')}</small></p>${extras(c)}
- <div class="row">${links(c)}${btn('note',c.id,t('Add note'))}${btn('log',c.id,t('Log session'))}</div><div class="row">${btn('editClass',c.id,t('Edit'))}${btn('finish',c.id,c.done?t('Reopen'):t('Finish'))}${btn('delClass',c.id,t('Delete'),'danger')}</div>`);
+ <p class="${ab.state==='ok'?'':'warn'}">${t('Absences: {used} of {limit}',{used:ab.used,limit:ab.limit})} · ${absenceText(ab)}</p><div class="meter ${ab.state==='near'?'near':ab.state==='ok'?'':'full'}"><i style="width:${pct}%"></i></div>${ab.custom?`<p class="meta">${t('your limit')}</p>`:`<p class="meta">${t('default limit')}</p>`}${extras(c)}
+ <div class="row">${links(c)}<span class="end">${ib('note',c.id,'note',t('Add note'))}${ib('classMenu',c.id,'dots',t('More'))}</span></div>`);
 }
-const logCard=l=>{const c=cls(l.classId);return card(c.color,`<h3 dir="auto">${esc(c.name)}</h3><p>${esc(nice(l.date))} · ${t(l.status)}</p>${l.topic?fold('l'+l.id,`<p class="body" dir="auto">${esc(l.topic)}</p>`):''}<div class="row">${btn('editLog',l.id,t('Edit'))}${btn('delLog',l.id,t('Delete'),'danger')}</div>`)};
-const noteCard=n=>{const c=n.classId?cls(n.classId):{name:t('General'),color:'#8089b0'};return card(c.color,`<h3 dir="auto">${n.pinned?'📌 ':''}${esc(n.title)}</h3><p>${esc(own(c.name))} · ${esc(nice(n.date))}</p>${fold('n'+n.id,`<p class="body" dir="auto">${esc(n.text)}</p>`)}<div class="row">${btn('pin',n.id,n.pinned?t('Unpin'):t('Pin'))}${btn('editNote',n.id,t('Edit'))}${btn('delNote',n.id,t('Delete'),'danger')}</div>`)};
+const noteCard=n=>{const c=n.classId?cls(n.classId):{name:t('General'),color:'#8089b0'};return card(c.color,`<h3 dir="auto">${n.pinned?'📌 ':''}${esc(n.title)}</h3><p class="meta">${esc(own(c.name))} · ${esc(nice(n.date))}</p>${fold('n'+n.id,`<p class="body" dir="auto">${esc(n.text)}</p>`)}<div class="row"><span class="end">${ib('pin',n.id,'pin',n.pinned?t('Unpin'):t('Pin'),n.pinned?'sel':'')}${ib('editNote',n.id,'edit',t('Edit'))}${ib('delNote',n.id,'trash',t('Delete'),'danger')}</span></div>`)};
 let q='', only='';
 function filters(search){
  const opts=[['',search?t('All notes'):t('All classes')],...(search?[['-',t('No class')]]:[]),...db.classes.map(c=>[c.id,c.name])];
@@ -535,7 +639,7 @@ function filters(search){
 }
 function drawNotes(){
  const found=db.notes.filter(n=>(!only||(only==='-'?!n.classId:n.classId===only))&&(n.title+' '+n.text).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>(b.pinned-a.pinned)||b.date.localeCompare(a.date));
- $('#notes').innerHTML=found.length?found.map(noteCard).join(''):empty(db.notes.length?t('No notes match.'):`${t('No notes yet. Save homework, exam hints or anything from class.')}<div class="row" style="justify-content:center"><button type="button" class="primary" data-act="note">${t('Write your first note')}</button></div>`);
+ $('#notes').innerHTML=found.length?found.map(noteCard).join(''):empty(db.notes.length?t('No notes match.'):`${t('No notes yet. Save homework, exam hints or anything from class.')}<div class="row"><button type="button" class="primary" data-act="note">${t('Write your first note')}</button></div>`,'note');
  enhance($('#notes'));
 }
 /* ───────── Expandable content ───────── */
@@ -578,8 +682,8 @@ function render(){
 /* ───────── Dialogs and forms. Field: [name, label, type, options] ───────── */
 const dlg=()=>$('#dlg');
 const HALF=['date','time','end','from','until','room','passcode','term','every','units','limit','termStart','termEnd','warnAt','absLimit'];
-function openForm(heading,fields,values,done,onInput){
- const body=fields.map(([k,label,type,opts])=>{
+function openForm(heading,fields,values,done,onInput,more=[]){
+ const field=([k,label,type,opts])=>{
   const v=values[k]??'', half=HALF.includes(k)?'half':'';
   if(type==='days')return `<div><label>${label}</label><div class="chips">${WEEK.map(i=>`<label><input type="checkbox" name="${k}" value="${i}" ${(v||[]).includes(i)?'checked':''}><span>${t(DAYS[i])}</span></label>`).join('')}</div></div>`;
   if(type==='color'){
@@ -592,8 +696,10 @@ function openForm(heading,fields,values,done,onInput){
   else if(type==='date'||type==='date0')el=`<input name="${k}" type="date" value="${esc(v)}" ${type==='date'?'required':''}><small data-fa="${k}">${isDate(v)?persian(v,true):'&nbsp;'}</small>`;
   else el=`<input name="${k}" type="${type||'text'}" dir="auto" value="${esc(v)}" ${['name','title'].includes(k)?'required':''} ${type==='number'?'min="0" max="99"':''}>`;
   return `<label class="${half}">${label}${el}</label>`;
- }).join('');
- dlg().innerHTML=`<form id="form" novalidate><h3 dir="auto">${esc(heading)}</h3><div class="fg">${body}</div><div class="formbar"><p id="err" role="alert"></p><div class="row"><button class="primary">${t('Save')}</button><button type="button" data-act="close">${t('Cancel')}</button></div></div></form>`;
+ };
+ const body=fields.filter(f=>!more.includes(f[0])).map(field).join('');
+ const rest=more.map(k=>fields.find(f=>f[0]===k)).map(field).join('');
+ dlg().innerHTML=`<form id="form" novalidate><h3 dir="auto">${esc(heading)}</h3><div class="fg">${body}</div>${rest?`<details class="more"><summary>${t('More options')}</summary><div class="fg">${rest}</div></details>`:''}<div class="formbar"><p id="err" role="alert"></p><div class="row"><button class="primary">${t('Save')}</button><button type="button" data-act="close">${t('Cancel')}</button></div></div></form>`;
  const form=$('#form');
  delete dlg().dataset.dirty;
  form.oninput=e=>{
@@ -617,7 +723,7 @@ function openForm(heading,fields,values,done,onInput){
    out.every==='2'&&!out.from?t('Choose a first class date so the app knows which weeks to use.'):
    ['link','material','uniUrl'].some(k=>out[k]&&!url(out[k]))?t('Links must be web addresses, such as https://example.com'):'';
   if(!error){const r=done(out);if(r===false)return;error=r||''}
-  if(error){$('#err').textContent=error;return}
+  if(error){$('#err').textContent=error;if(out.every==='2'||out.until||out.link||out.material)form.querySelector('.more')?.setAttribute('open','');return}
   dlg().close();
  };
  dlg().showModal();
@@ -645,26 +751,26 @@ function classForm(c){
    /* Keeping the default number leaves the class on the default */
    if(c&&c.limit===''&&d.limit===db.settings.absLimit)d.limit='';
    upsert('classes',c,c?d:{...d,added:today()});
-  },form=>advise(form));
+  },form=>advise(form),['color','email','room','link','passcode','material','about','every','term','from','until']);
  const form=$('#form');
  form.elements.limit.closest('label').insertAdjacentHTML('afterend','<div class="advice"></div>');
  form.querySelector('.advice').onclick=e=>{const b=e.target.closest('[data-use]');if(b){form.elements.limit.value=b.dataset.use;dlg().dataset.dirty='1'}};
  advise(form);
 }
-function eventForm(e){
+function eventForm(e,type){
  openForm(e?t('Edit event'):t('Add event'),
   [['title',t('Title')],['type',t('Type'),'select',['Exam','Assignment','Study session','Office hours','Online session','Meeting','Other'].map(v=>[v,t(v)])],['classId',t('Class'),'select',[['',t('None')],...db.classes.map(c=>[c.id,c.name])]],['date',t('Date (first one, if it repeats)'),'date'],['time',t('Start time'),'time'],['end',t('End time'),'time'],['steps',t('Study checklist (one item per line)'),'area'],['resources',t('Resources (one link or note per line)'),'area'],['repeat',t('Repeats'),'select',[['none',t('Does not repeat')],['daily',t('Every day')],['weekly',t('Every week')],['biweekly',t('Every 2 weeks')],['monthly',t('Every month')]]],['days',t('On these days (weekly repeats)'),'days'],['until',t('Repeat until (optional)'),'date0'],['room',t('Location')],...onlineFields(),['about',t('Description'),'area'],['color',t('Color (used when no class is chosen)'),'color']],
-  e?{...e,steps:e.checklist.map(i=>i.t).join('\n')}:{type:'Exam',date:today(),repeat:'none',color:'#0f9d8f'},
+  e?{...e,steps:e.checklist.map(i=>i.t).join('\n')}:{type:type||'Exam',classId:'',date:today(),repeat:'none',color:'#0f9d8f'},
   d=>{
    const old=e?.checklist||[];
    d.checklist=d.steps.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>({t:x,done:!!old.find(i=>i.t===x)?.done}));
    delete d.steps;upsert('events',e,d);
-  });
+  },null,['end','steps','resources','repeat','days','until','room','link','passcode','about','color']);
 }
 const needClass=()=>db.classes.length?false:(toast(t('Add a class first')),true);
 const classPick=(optional)=>['classId',t('Class'),'select',[...(optional?[['',t('No class')]]:[]),...db.classes.map(c=>[c.id,c.name])]];
 function noteForm(n,classId){
- openForm(n?t('Edit note'):t('Add note'),[classPick(true),['title',t('Title')],['date',t('Date'),'date'],['text',t('Note'),'area']],n||{classId:classId&&classId!=='-'?classId:'',date:today()},d=>upsert('notes',n,d));
+ openForm(n?t('Edit note'):t('Add note'),[classPick(true),['title',t('Title')],['date',t('Date'),'date'],['text',t('Note'),'area']],n||{classId:classId&&classId!=='-'?classId:'',date:today()},d=>upsert('notes',n,d),null,['date']);
 }
 function logForm(l,classId){
  if(needClass())return;
@@ -767,6 +873,10 @@ function change(message,fn){const before=JSON.stringify(db);fn();save();toast(me
 const find=(k,id)=>db[k].find(x=>x.id===id);
 const remove=(k,id,msg)=>change(msg,()=>{db[k]=db[k].filter(x=>x.id!==id)});
 const acts={
+ quick:()=>panelBox(t('Add'),`<div class="menu">${item('newTask','Assignment','task',t('Homework'))}${item('newTask','Exam','cap',t('Exam'))}${item('note','','note',t('Quick note'))}${item('addClass','','book',t('Class'))}</div>`),
+ newTask:type=>eventForm(null,type),
+ classMenu:id=>{const c=find('classes',id);panelBox(c.name,`<div class="menu">${item('log',id,'yes',t('Log session'))}${item('editClass',id,'edit',t('Edit'))}${item('finish',id,'off',c.done?t('Reopen'):t('Finish'))}${item('delClass',id,'trash',t('Delete'),'danger')}</div>`)},
+ logMenu:id=>{const l=find('logs',id);panelBox(cls(l.classId).name,`<p class="sub">${esc(nice(l.date))} · ${t(l.status)}</p>${l.topic?`<p class="plain" dir="auto" style="white-space:pre-wrap">${esc(l.topic)}</p>`:''}<div class="menu">${item('editLog',id,'edit',t('Edit'))}${item('delLog',id,'trash',t('Delete'),'danger')}</div>`)},
  addClass:()=>classForm(), editClass:id=>classForm(find('classes',id)),
  finish:id=>change(t('Class updated'),()=>{const c=find('classes',id);c.done=!c.done}),
  delClass:id=>{
@@ -790,7 +900,7 @@ const acts={
  addEvent:()=>eventForm(), editEvent:id=>eventForm(find('events',id)),
  delEvent:id=>remove('events',id,t('Event deleted, with any repeats')),
  skip:(id,el)=>change(t('Skipped {date}',{date:nice(el.dataset.date)}),()=>{find('events',id).skip.push(el.dataset.date)}),
- done:(id,el)=>change(t('Updated'),()=>{const e=find('events',id),d=el.dataset.date;e.done=e.done.includes(d)?e.done.filter(x=>x!==d):[...e.done,d]}),
+ done:(id,el)=>{const d=el.dataset.date;justDone=id+d;change(t('Updated'),()=>{const e=find('events',id);e.done=e.done.includes(d)?e.done.filter(x=>x!==d):[...e.done,d]});justDone=''},
  dismiss:()=>change(t('Reminders cleared'),()=>{db.settings.since=addDays(today(),1)}),
  open:(id,el)=>openSession(el),
  hero:n=>{heroAt+=+n;render()},
@@ -835,6 +945,7 @@ document.addEventListener('click',e=>{
  const el=e.target.closest('[data-act]');
  if(!el)return;
  const inSheet=el.closest('#dlg')&&!el.closest('#form')&&el.dataset.act!=='close';
+ if(el.id==='add'&&dlg().open)return;
  const stays=inSheet&&['check','done'].includes(el.dataset.act);
  if(inSheet&&!stays)dlg().close();
  acts[el.dataset.act](el.dataset.id,el);
@@ -969,6 +1080,7 @@ function applyLang(){
  document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
  $('nav').setAttribute('aria-label',t('Main'));
  $('#theme').setAttribute('aria-label',t('Toggle light or dark theme'));
+ $('#add').title=t('Add');$('#add').setAttribute('aria-label',t('Add'));
  $('#gear').title=t('Settings');$('#gear').setAttribute('aria-label',t('Settings'));
 }
 function chooseLanguage(then){
