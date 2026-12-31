@@ -1,4 +1,4 @@
-# Sawl
+# Sawl ( https://mohammadsalehraftari.github.io/Classbook/ )
 
 A class planner for college. A static site: no server, no build step, no account.
 
@@ -26,10 +26,6 @@ The default is **3** per class (change it in Settings or per class). When you ad
 - `3/16` of all sessions in a 16-week term (for example 32 sessions → 6)
 
 These are only suggestions. You choose the number. Check your own university's rule.
-
-## Deploy on GitHub Pages
-1. Upload **all** of these to the root of the repository: `index.html`, `fa.js`, `sw.js`, `manifest.webmanifest`, `icon-192.png`, `icon-512.png`, `README.md`.
-2. **Settings → Pages → Deploy from a branch**, choose `main` and `/ (root)`, then save.
 
 ## Install
 - Android or desktop Chrome: browser menu → **Install app** / **Add to Home screen**.
