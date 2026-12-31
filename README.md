@@ -1,4 +1,4 @@
-# Sawl ( https://mohammadsalehraftari.github.io/Classbook/ )
+# Sawl ##(https://mohammadsalehraftari.github.io/Classbook/)
 
 A class planner for college. A static site: no server, no build step, no account.
 
